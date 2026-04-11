@@ -1,0 +1,17 @@
+<h1>Trips#show</h1>
+<p>Find me in app/views/trips/show.html.erb</p>
+
+<div style="font-family: sans_serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+  <h1>My trips</h1>
+  <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; margin_bottom: 20px;">
+    <p><strong>Start point:</strong><%= @trip.start_location %></p>
+    <p><strong>Budget:</strong><%= number_to_currency(@trip.budget, unit: "€", precision: 0) %></p>
+    <p><strong>Duration:</strong><%= @trip.total_days %></p>
+    <div style="background-color: #f9f9f9, border-left: 5px solid #2ecc71; padding: 15px; border-radius: 4px;">
+      <h3>Suggestion map</h3>
+      <p style="line-height: 1.6; white-space: pre-wrape:"><%= @trip.itinerary %></p>
+    </div>
+  <hr style="margin: 30px 0;">
+  <%= link_to "Back to Create your trip", new_trip_path, style:"color: #3489db; text-decoration-none;" %>
+  </div>
+</div>

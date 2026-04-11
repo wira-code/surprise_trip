@@ -1,0 +1,27 @@
+<h1>Trips#new</h1>
+<p>Find me in app/views/trips/new.html.erb</p>
+
+<div style="max-width: 500px; margin: 0 auto; padding: 40px; font-family: sans-serif">
+  <h1>AI help to create uour trip</h1>
+  <p>Fill the form to create your trip</p>
+    <%= form_with model: @trip, local: true do |f| %>
+  <div style="margin-bottom: 20px;">
+    <%= f.label :start_location, "Where do you want to start?" %> <br>
+    <%= f.text_field :start_location, placeholder: "Bangkok, TOkyo", style: "width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+  </div>
+  <div style="margin-bottom: 20px;">
+    <%= f.label :budget, "total budget" %><br>
+    <%= f.number_field :budget, placeholder: "Ex. 2000", style:"width: 100px; padding: 10px; border-radius: 5px; border: 1px solid #ccc;" %>
+  </div>
+  <div>
+    <%= f.submit "Plan your trip", style: "background-color: #2ecc71; color: white; padding: 15px 25px; border: none; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px;" %>
+  </div>
+
+  <%#= simple_form_for(@trips) do |f| %>
+  <%#= f.input :name %>
+  <%#= f.input :address %>
+  <%#= f.input :rating %>
+  <%#= f.submit %>
+
+  <% end %>
+</div>

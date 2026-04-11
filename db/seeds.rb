@@ -7,3 +7,20 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+puts "Creating User..."
+
+user = User.first || User.create!(
+  email: "test@test.com",
+  password: "123456"
+)
+
+puts "Creating trip... "
+Trip.create!(
+  user: user,
+  start_location: "Bangkok",
+  budget: 5000,
+  total_days: 3,
+  itinerary: "Example: day 1 do to temple, day 2 go to market"
+)
+
+puts "Finised example trip!"
